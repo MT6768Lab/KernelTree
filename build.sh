@@ -9,8 +9,12 @@ export ARCH=arm64
 export KBUILD_BUILD_HOST=CI
 export KBUILD_BUILD_USER="Orkun"
 mkdir clang && cd clang
-bash <(curl -s https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman) -S=latest
-bash <(curl -s https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman) --patch=glibc
+wget https://github.com/liliumproject/clang/releases/download/20240813/lilium_clang-20240813.tar.gz
+tar -xf lilium_clang*.tar.gz
+curl -LOk "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman"
+chmod +x antman
+./antman --patch=glibc
+rm -f lilium_clang*.tar.gz
 cd ..
 
 [ -d "out" ] && rm -rf out || mkdir -p out
